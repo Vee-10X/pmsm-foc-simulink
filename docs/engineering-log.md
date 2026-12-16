@@ -13,3 +13,5 @@
 - Changed the converter's threshold voltage from 6 V to 0.5 V and added protection diodes.
 - Result: ran for 0.05 s with all switches off and no load. Speed stayed at zero (about 1e-38 rad/s, rounding noise).
 - Next: add the PWM generator and check the phase voltages.
+
+- Scope autoscaled onto rounding noise (about 1e-38 rad/s), so I plotted the speed from the workspace instead (To Workspace block, then plot(out.tout, out.w)). Speed stays at zero with all switches off and no load, as expected. Figure: results/fig_power_stage_speed_zero.png.
