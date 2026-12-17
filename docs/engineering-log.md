@@ -15,3 +15,5 @@
 - Next: add the PWM generator and check the phase voltages.
 
 - Scope autoscaled onto rounding noise (about 1e-38 rad/s), so I plotted the speed from the workspace instead (To Workspace block, then plot(out.tout, out.w)). Speed stays at zero with all switches off and no load, as expected. Figure: results/fig_power_stage_speed_zero.png.
+
+- PWM stage verified. ModWave peak 0.136 = 30 V / 220 V (the block normalises by Vdc/2). Phase currents settle to about 11 A peak at 50 Hz, matching the hand estimate 30 V / |Z| with |Z| = sqrt(0.3^2 + (2*pi*50*8.5e-3)^2) = 2.7 ohm. Early asymmetry is the decaying DC offset (L/R about 28 ms). Rotor only wobbles (about +/-0.5 rad/s) because a fixed 50 Hz field cannot be followed from standstill. Gate pulses switch between 0 and 1 (zoom needed at 10 kHz).
